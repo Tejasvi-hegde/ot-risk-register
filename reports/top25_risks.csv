@@ -1,0 +1,26 @@
+rank,asset_id,asset_name,zone,kind,ref,title,in_kev,cvss_score,T,E,X,C,L,I,score,band
+1,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2024-3400,Palo Alto Networks PAN-OS Command Injection Vulnerability,1,10.0,5,4,5,0,5,4,20,Critical
+2,ERP-01,ERP system,Z5,CVE,CVE-2025-31324,SAP NetWeaver Unrestricted File Upload Vulnerability,1,10.0,5,4,5,0,5,4,20,Critical
+3,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2024-55591,Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability,1,9.8,5,5,5,0,5,4,20,Critical
+4,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2024-21762,Fortinet FortiOS Out-of-Bound Write Vulnerability,1,9.8,5,5,5,0,5,4,20,Critical
+5,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2023-27997,Fortinet FortiOS and FortiProxy SSL-VPN Heap-Based Buffer Overflow Vulnerability,1,9.8,5,5,5,0,5,4,20,Critical
+6,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2026-0300,Palo Alto Networks PAN-OS Out-of-bounds Write Vulnerability,1,9.8,5,4,5,0,5,4,20,Critical
+7,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2024-0012,Palo Alto Networks PAN-OS Management Interface Authentication Bypass Vulnerability,1,9.8,5,4,5,0,5,4,20,Critical
+8,MAIL-01,Corporate email server,Z5,CVE,CVE-2024-21410,Microsoft Exchange Server Privilege Escalation Vulnerability,1,9.8,5,5,5,0,5,4,20,Critical
+9,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2026-0257,Palo Alto Networks PAN-OS Authentication Bypass Vulnerability,1,9.1,5,4,5,0,5,4,20,Critical
+10,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2025-0108,Palo Alto Networks PAN-OS Authentication Bypass Vulnerability,1,9.1,5,4,5,0,5,4,20,Critical
+11,MAIL-01,Corporate email server,Z5,CVE,CVE-2023-21529,Microsoft Exchange Server Deserialization of Untrusted Data Vulnerability,1,8.8,5,5,4,0,5,4,20,Critical
+12,MAIL-01,Corporate email server,Z5,CVE,CVE-2022-41080,Microsoft Exchange Server Privilege Escalation Vulnerability,1,8.8,5,5,4,0,5,4,20,Critical
+13,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2025-24472,Fortinet FortiOS and FortiProxy Authentication Bypass Vulnerability,1,8.1,5,5,5,0,5,4,20,Critical
+14,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2024-3393,Palo Alto Networks PAN-OS Malicious DNS Packet Vulnerability,1,7.5,5,4,5,0,5,4,20,Critical
+15,ERP-01,ERP system,Z5,CVE,CVE-2017-12637,SAP NetWeaver Directory Traversal Vulnerability,1,7.5,5,4,5,0,5,4,20,Critical
+16,MAIL-01,Corporate email server,Z5,CVE,CVE-2021-31196,Microsoft Exchange Server Information Disclosure Vulnerability,1,7.2,5,5,4,0,5,4,20,Critical
+17,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2019-6693,Fortinet FortiOS Use of Hard-Coded Credentials Vulnerability,1,6.5,5,5,4,0,5,4,20,Critical
+18,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2025-68686,Fortinet FortiOS Exposure of Sensitive Information to an Unauthorized Actor Vulnerability,1,5.9,5,5,5,0,5,4,20,Critical
+19,GW-01,Vendor support cellular router,Z2,Config,CFG-03,Vendor cellular router exposed to the internet,0,,4,5,5,0,5,4,20,Critical
+20,ERP-01,ERP system,Z5,CVE,CVE-2025-42999,SAP NetWeaver Deserialization Vulnerability,1,9.1,5,4,4,0,4,4,16,Critical
+21,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2026-0322,Palo Alto Networks PAN-OS Code Injection Vulnerability,1,7.2,5,4,4,0,4,4,16,Critical
+22,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2024-9474,Palo Alto Networks PAN-OS Management Interface OS Command Injection Vulnerability,1,7.2,5,4,4,0,4,4,16,Critical
+23,VPN-01,Remote access VPN gateway,Z4,CVE,CVE-2022-41328,Fortinet FortiOS Path Traversal Vulnerability,1,6.7,5,5,2,0,4,4,16,Critical
+24,FW-01,IT/OT boundary firewall,Z4,CVE,CVE-2025-0111,Palo Alto Networks PAN-OS File Read Vulnerability,1,6.5,5,4,4,0,4,4,16,Critical
+25,HMI-02,Press line operator HMI,Z2,Config,CFG-01,HMI reachable from enterprise network,0,,3,4,4,0,4,4,16,Critical

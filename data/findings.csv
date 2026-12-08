@@ -1,0 +1,9 @@
+finding_id,asset_id,category,title,description,threat_score,exploitability_score,cia_low
+CFG-01,HMI-02,flat_network,HMI reachable from enterprise network,"No firewall between Purdue level 2 and level 4: office PCs can reach the press-line HMI directly.",3,4,no
+CFG-02,EWS-01,flat_network,Engineering workstation reachable from enterprise network,"The engineering workstation sits on a flat VLAN shared with office users.",3,4,no
+CFG-03,GW-01,internet_exposure,Vendor cellular router exposed to the internet,"The vendor's 4G router accepts inbound VPN connections from the internet with a shared account and no MFA.",4,5,no
+CFG-04,EWS-01,legacy_os,Unsupported OS without endpoint protection,"Windows 7 (end of support) with no antivirus or application allowlisting; used to program every PLC.",3,4,no
+CFG-05,PLC-01,default_credentials,PLC protection level not set / default password,"S7-1500 access protection left at default; anyone on the network can download logic.",4,5,no
+CFG-06,PLC-04,default_credentials,PLC uses vendor default password,"Modicon M580 web and FTP services use the default account shared by all engineers.",4,5,no
+CFG-07,HIST-01,no_data_diode,Two-way path from historian to enterprise,"Enterprise users query the plant historian directly; there is no one-way (data diode) replication.",3,3,no
+CFG-08,SCADA-01,no_monitoring,No OT network monitoring in cell/area zone,"No passive OT IDS watches Modbus/EtherNet/IP traffic, so attacks would go unseen.",2,3,yes

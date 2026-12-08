@@ -1,0 +1,40 @@
+asset_id,name,type,vendor,product,version,match_terms,exclude_terms,kev_match,nvd_keyword,purdue_level,zone,protocols,os,internet_exposed,reachable_from_it,remote_access,safety_impact,production_impact,data_impact,redundancy,controls,owner
+SEN-01,Line 1 temperature sensors,Sensor,Generic,4-20 mA RTD transmitters,n/a,,,,,0,Z2,4-20 mA,,no,no,no,2,2,1,yes,,Maintenance
+SEN-02,Press line pressure transmitters,Sensor,Generic,HART pressure transmitters,n/a,,,,,0,Z2,HART,,no,no,no,3,3,1,yes,,Maintenance
+SEN-03,Vision inspection camera,Sensor,Generic,Smart camera,n/a,,,,,0,Z2,EtherNet/IP,,no,no,no,1,3,2,no,,Quality
+VFD-01,Paint shop fan drive,Drive,ABB,ACS880,3.x,ACS880,,,ABB ACS880,0,Z2,Modbus/TCP,,no,no,no,2,3,1,no,,Maintenance
+VFD-02,Press hydraulic pump drive,Drive,Siemens,SINAMICS S120,5.x,SINAMICS,,,Siemens SINAMICS,0,Z2,PROFINET,,no,no,no,3,4,1,no,,Maintenance
+ROB-01,Body-in-white welding robot cell,Robot controller,Generic,Robot controller,n/a,,,,,0,Z2,PROFINET,,no,no,no,4,4,1,no,,Production
+PLC-01,Press line PLC,PLC,Siemens,SIMATIC S7-1500,2.9,S7-1500,MFP;SIPLUS;Software Controller;PLCSIM;ET 200,,Siemens S7-1500,1,Z2,PROFINET;S7comm,,no,no,no,4,5,2,no,,Production
+PLC-02,Paint shop PLC,PLC,Rockwell Automation,ControlLogix 5580,33.x,ControlLogix 5580,GuardLogix,,Rockwell ControlLogix,1,Z2,EtherNet/IP;CIP,,no,no,no,3,5,2,no,,Production
+PLC-03,Utilities PLC (compressed air and chillers),PLC,Schneider Electric,Modicon M340,3.x,Modicon M340,,,Schneider Modicon M340,1,Z2,Modbus/TCP,,no,no,no,3,4,1,no,,Facilities
+PLC-04,Assembly line PLC,PLC,Schneider Electric,Modicon M580,4.x,Modicon M580,Safety,,Schneider Modicon M580,1,Z2,Modbus/TCP,,no,no,no,3,5,2,no,,Production
+PLC-05,Packaging line PLC,PLC,Mitsubishi Electric,MELSEC iQ-F FX5U,1.2,FX5U,,,Mitsubishi FX5U,1,Z2,SLMP;Modbus/TCP,,no,no,no,2,3,1,no,,Production
+SIS-01,Press safety PLC,Safety PLC,Rockwell Automation,GuardLogix 5580,33.x,GuardLogix 5580,,,Rockwell GuardLogix,1,Z1,CIP Safety,,no,no,no,5,5,1,no,,Safety
+COM-01,Paint shop EtherNet/IP module,Comms module,Rockwell Automation,1756-EN2T,11.x,1756-EN2T,,,Rockwell 1756-EN2T,1,Z2,EtherNet/IP,,no,no,no,2,4,1,no,,Production
+RTU-01,Plant substation RTU,RTU,Hitachi Energy,RTU500,13.x,RTU500,,,Hitachi Energy RTU500,1,Z2,IEC 60870-5-104;DNP3,,no,no,no,4,5,2,yes,,Facilities
+IED-01,Incoming feeder protection relay,IED,Siemens,SIPROTEC 5,9.x,SIPROTEC 5,,,Siemens SIPROTEC 5,1,Z1,IEC 61850,,no,no,no,5,5,1,yes,,Facilities
+IED-02,Motor feeder protection relay,IED,Schweitzer Engineering Laboratories,SEL-751,R3xx,SEL-751,,,SEL-751,1,Z2,DNP3;Modbus,,no,no,no,4,4,1,no,,Facilities
+HMI-01,Paint shop operator HMI,HMI,Rockwell Automation,FactoryTalk View SE,13.0,FactoryTalk View SE;FactoryTalk View Site Edition,,,Rockwell FactoryTalk View,2,Z2,EtherNet/IP,Windows 10,no,no,no,2,4,2,no,,Production
+HMI-02,Press line operator HMI,HMI,Siemens,SIMATIC WinCC,8.0,WinCC,WinCC OA;Open Architecture,,Siemens WinCC,2,Z2,S7comm;OPC UA,Windows 10,no,yes,no,2,4,2,no,,Production
+HMI-03,Utilities SCADA HMI,HMI,Mitsubishi Electric,ICONICS GENESIS64,10.97,GENESIS64,,,ICONICS GENESIS64,2,Z2,OPC UA;Modbus/TCP,Windows Server 2019,no,no,no,2,3,2,no,,Facilities
+SCADA-01,Assembly SCADA server,SCADA server,AVEVA,InTouch HMI,2020 R2,InTouch,,,AVEVA InTouch,2,Z2,SuiteLink;OPC UA,Windows Server 2019,no,no,no,2,4,3,no,,Production
+EWS-01,Controls engineering workstation,Engineering workstation,Rockwell Automation,Studio 5000 Logix Designer,33.x,Studio 5000 Logix Designer,,,Rockwell Studio 5000,2,Z2,EtherNet/IP;S7comm,Windows 7,no,yes,no,3,4,4,no,,Engineering
+EDGE-01,Edge gateway to cloud IoT platform,Edge gateway,Moxa,AIG-302 ThingsPro Edge,1.x,AIG-302,,,Moxa AIG-302,2,Z6,MQTT;OPC UA;Modbus/TCP,Linux,no,no,no,1,2,3,no,,OT team
+HIST-01,Plant historian,Historian,AVEVA,PI Server,2018 SP3,PI Server;PI Data Archive,,,AVEVA PI Server,3,Z3,PI;OPC DA,Windows Server 2016,no,no,no,1,3,4,no,,OT team
+MES-01,Manufacturing execution system,MES server,Siemens,Opcenter Execution,2210,Opcenter,,,Siemens Opcenter,3,Z3,HTTPS;OPC UA,Windows Server 2019,no,no,no,1,4,4,yes,,IT/OT
+NMS-01,OT network management system,Network management,Siemens,SINEC NMS,2.0,SINEC NMS,,,Siemens SINEC NMS,3,Z3,SNMP;HTTPS,Windows Server 2019,no,no,no,1,3,3,no,,OT team
+DC-01,OT domain controller,Server,Microsoft,Windows Server 2019,n/a,,,,,3,Z3,LDAP;Kerberos,Windows Server 2019,no,no,no,2,4,4,yes,,OT team
+PATCH-01,OT patch and antivirus server,Server,Microsoft,WSUS on Windows Server 2019,n/a,,,,,3,Z3,HTTPS,Windows Server 2019,no,no,no,1,2,2,no,,OT team
+JMP-01,IDMZ jump host,Server,Microsoft,Windows Server 2019 RDS,n/a,,,,,3.5,Z4,RDP,Windows Server 2019,no,yes,yes,2,3,3,no,,OT team
+VPN-01,Remote access VPN gateway,Firewall/VPN,Fortinet,FortiGate (FortiOS),7.2,,,Fortinet|FortiOS,Fortinet FortiOS,3.5,Z4,IPsec;SSL VPN,FortiOS,yes,yes,yes,2,4,4,no,,IT security
+FW-01,IT/OT boundary firewall,Firewall,Palo Alto Networks,PA-series (PAN-OS),10.2,,,Palo Alto Networks|PAN-OS,Palo Alto PAN-OS,3.5,Z4,n/a,PAN-OS,no,yes,no,2,5,3,yes,,IT security
+HIST-02,Historian mirror in IDMZ,Historian,AVEVA,PI Server,2018 SP3,PI Server;PI Data Archive,,,AVEVA PI Server,3.5,Z4,PI,Windows Server 2016,no,yes,no,1,2,4,no,,OT team
+ERP-01,ERP system,Enterprise app,SAP,SAP NetWeaver,7.5,,,SAP|NetWeaver,SAP NetWeaver,4,Z5,HTTPS,Linux,no,yes,no,1,3,5,yes,,IT
+MAIL-01,Corporate email server,Enterprise app,Microsoft,Exchange Server 2019,CU13,,,Microsoft|Exchange Server,Microsoft Exchange Server,4,Z5,SMTP;HTTPS,Windows Server 2019,yes,yes,no,1,2,5,yes,,IT
+FS-01,Corporate file server,Server,Microsoft,Windows Server 2019,n/a,,,,,4,Z5,SMB,Windows Server 2019,no,yes,no,1,2,4,yes,,IT
+CLOUD-01,Cloud IoT and analytics platform,Cloud service,Generic,Cloud IoT platform (SaaS),n/a,,,,,5,Z6,MQTT;HTTPS,,yes,yes,no,1,2,4,yes,,IT/OT
+SW-01,Cell/area industrial switch,Network switch,Siemens,SCALANCE X200,4.x,SCALANCE X20,,,Siemens SCALANCE X200,2,Z2,Ethernet;SNMP,,no,no,no,2,4,1,no,,OT team
+SW-02,Site operations core switch,Network switch,Siemens,RUGGEDCOM ROX,2.16,RUGGEDCOM ROX,,,Siemens RUGGEDCOM ROX,3,Z3,Ethernet;SNMP,,no,no,no,2,4,2,yes,,OT team
+GW-01,Vendor support cellular router,Router,Phoenix Contact,TC ROUTER 3002T-4G,2.x,TC ROUTER;TC CLOUD CLIENT,,,Phoenix Contact TC ROUTER,2,Z2,4G LTE;OpenVPN,Linux,yes,no,yes,2,4,2,no,,Vendor
+AP-01,Plant floor wireless access point,Wireless AP,Generic,Industrial Wi-Fi AP,n/a,,,,,2,Z2,Wi-Fi;Ethernet,,no,no,no,1,2,2,no,,OT team

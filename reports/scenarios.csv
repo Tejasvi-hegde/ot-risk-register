@@ -1,0 +1,6 @@
+scenario,controls,risk_points,reduction_pct,Critical,High,Medium,Low
+Baseline,none,4599,0.0,27,73,428,43
+Quick wins,"unique_creds, jump_mfa",4537,1.3,26,69,430,43
+Quick wins + Segmentation,"unique_creds, jump_mfa, segment, data_diode",4418,3.9,23,58,441,43
++ Monitoring and hardening,"unique_creds, jump_mfa, segment, data_diode, allowlisting, ids, ips",2339,49.1,22,1,87,453
+Full programme (incl. patching),"unique_creds, jump_mfa, segment, data_diode, allowlisting, ids, ips, patch",205,95.5,0,0,17,35

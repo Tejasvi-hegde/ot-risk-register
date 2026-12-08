@@ -1,0 +1,9 @@
+category,label,csf,cis,iec62443,iso27001,toggle,toggle_effect
+unpatched_cve,Unpatched known vulnerability,ID.RA-01; PR.PS-02,7.1; 7.7,IEC TR 62443-2-3 patch management; FR3,8.8,patch,Closes CVEs that have a vendor fix (needs a maintenance window)
+flat_network,Flat network / reachable from IT,PR.IR-01,12.2; 13.4,FR5: SR 5.1; SR 5.2,8.22,segment,reachable_from_it -> no for Purdue 0-3.5 assets; exposure recalculated
+internet_exposure,Internet exposure or vendor remote access,PR.AA-03; PR.IR-01,6.4; 12.2,SR 1.13,8.5; 8.20,jump_mfa,internet_exposed -> no; remote access via jump host with MFA (C + 0.5)
+default_credentials,Default or shared credentials,PR.AA-01,4.7; 5.2,FR1: SR 1.1,5.17; 8.5,unique_creds,Removes the default-credential finding
+legacy_os,Malware risk on unsupported Windows host,PR.PS-05,2.7; 10.1,FR3: SR 3.2,8.7,allowlisting,Application allowlisting (C + 0.5); removes the legacy-OS finding
+no_monitoring,No OT network monitoring,DE.CM-01,13.1; 13.3,FR6: SR 6.2,8.16,ids,Passive OT IDS (C + 0.5); removes the monitoring finding
+no_data_diode,Two-way path from historian to enterprise,PR.IR-01,12.2,SR 5.2,8.22,data_diode,Assets in Z1-Z3 lose IT reachability; removes the data-diode finding
+virtual_patch,Exploitable service without compensating control,PR.PS-02; DE.CM-01,13.8,FR3: SR 3.2,8.20,ips,IPS virtual patching on conduits (C + 0.5)

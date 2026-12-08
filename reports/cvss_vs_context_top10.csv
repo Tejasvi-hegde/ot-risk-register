@@ -1,0 +1,21 @@
+list,asset_id,ref,zone,in_kev,cvss_score,score,band
+CVSS top 10,FW-01,CVE-2024-3400,Z4,1,10.0,20,Critical
+CVSS top 10,ERP-01,CVE-2025-31324,Z5,1,10.0,20,Critical
+CVSS top 10,MES-01,CVE-2026-56451,Z3,0,10.0,9,Medium
+CVSS top 10,PLC-05,CVE-2023-1424,Z2,0,10.0,6,Medium
+CVSS top 10,PLC-05,CVE-2023-4699,Z2,0,10.0,6,Medium
+CVSS top 10,SW-02,CVE-2025-32469,Z3,0,9.9,6,Medium
+CVSS top 10,SW-02,CVE-2025-33024,Z3,0,9.9,6,Medium
+CVSS top 10,SW-02,CVE-2025-33025,Z3,0,9.9,6,Medium
+CVSS top 10,VPN-01,CVE-2024-55591,Z4,1,9.8,20,Critical
+CVSS top 10,VPN-01,CVE-2024-21762,Z4,1,9.8,20,Critical
+Context top 10,FW-01,CVE-2024-3400,Z4,1,10.0,20,Critical
+Context top 10,ERP-01,CVE-2025-31324,Z5,1,10.0,20,Critical
+Context top 10,VPN-01,CVE-2024-55591,Z4,1,9.8,20,Critical
+Context top 10,VPN-01,CVE-2024-21762,Z4,1,9.8,20,Critical
+Context top 10,VPN-01,CVE-2023-27997,Z4,1,9.8,20,Critical
+Context top 10,FW-01,CVE-2026-0300,Z4,1,9.8,20,Critical
+Context top 10,FW-01,CVE-2024-0012,Z4,1,9.8,20,Critical
+Context top 10,MAIL-01,CVE-2024-21410,Z5,1,9.8,20,Critical
+Context top 10,FW-01,CVE-2026-0257,Z4,1,9.1,20,Critical
+Context top 10,FW-01,CVE-2025-0108,Z4,1,9.1,20,Critical

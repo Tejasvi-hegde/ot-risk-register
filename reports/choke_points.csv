@@ -1,0 +1,11 @@
+asset_id,asset_name,exposure_removed,share
+GW-01,Vendor support cellular router,0.734,0.326
+VPN-01,Remote access VPN gateway,0.524,0.232
+EWS-01,Controls engineering workstation,0.406,0.18
+SW-01,Cell/area industrial switch,0.343,0.152
+SCADA-01,Assembly SCADA server,0.261,0.116
+MES-01,Manufacturing execution system,0.135,0.06
+JMP-01,IDMZ jump host,0.074,0.033
+MAIL-01,Corporate email server,0.074,0.033
+FW-01,IT/OT boundary firewall,0.056,0.025
+ERP-01,ERP system,0.052,0.023

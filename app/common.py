@@ -13,6 +13,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src import config  # noqa: E402
+from src.planner import Plant  # noqa: E402
 from src.data import load_inputs  # noqa: E402
 from src.scoring import model, whatif  # noqa: E402
 
@@ -57,12 +58,25 @@ def scored(toggles: dict | None = None) -> pd.DataFrame:
                   float(ss["cap"]), json.dumps(toggles or {}, sort_keys=True), version).copy()
 
 
+@st.cache_resource(ttl=60, show_spinner="Building the attack graph ...")
+def _plant(weights_json: str, credits_json: str, cap: float, _version: int) -> Plant:
+    return Plant(inputs(), weights=json.loads(weights_json), credits=json.loads(credits_json), cap=cap)
+
+
+def plant() -> Plant:
+    """Attack graph and planner built with the current Settings-page weights."""
+    ss = st.session_state
+    return _plant(json.dumps(ss["weights"], sort_keys=True), json.dumps(ss["credits"], sort_keys=True),
+                  float(ss["cap"]), ss.get("data_version", 0))
+
+
 def sidebar() -> None:
     inp = inputs()
     src = inp["sources"].set_index("source") if len(inp["sources"]) else pd.DataFrame()
     with st.sidebar:
         st.markdown("### AutoParts Ltd · OT Risk Register")
-        st.caption("Context-aware risk scoring for a simulated automotive plant (Purdue levels 0-5).")
+        st.caption("Attack-Path-Aware Risk Assessment and Remediation Planning System for Industrial Assets. "
+                   "Simulated automotive plant, Purdue levels 0-5.")
         if len(src):
             st.markdown("**Data as of**")
             for name in ["CISA KEV", "CISA CSAF ICS advisories", "FIRST EPSS", "NVD CVSS fill-in"]:

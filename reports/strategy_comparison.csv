@@ -1,0 +1,13 @@
+hours,budget,strategy,exposure_cut_pct,risk_points_cut_pct,hours_used,cost_used
+2,8,CVSS order,11.1,6.8,2.0,6.0
+2,8,Risk-score order,11.1,6.8,2.0,6.0
+2,8,Attack-path planner,70.0,2.3,2.0,8.0
+4,12,CVSS order,11.7,9.9,4.0,8.0
+4,12,Risk-score order,11.8,12.0,4.0,11.0
+4,12,Attack-path planner,94.9,6.2,4.0,12.0
+8,20,CVSS order,11.7,10.2,7.0,10.0
+8,20,Risk-score order,93.8,15.3,8.0,18.0
+8,20,Attack-path planner,97.8,15.7,8.0,19.0
+16,40,CVSS order,11.8,27.4,16.0,18.0
+16,40,Risk-score order,97.8,18.0,15.0,32.0
+16,40,Attack-path planner,98.6,53.3,16.0,39.0

@@ -9,7 +9,7 @@ from __future__ import annotations
 import pandas as pd
 from scipy.stats import spearmanr
 
-from src import config, db
+from src import config, db, report_attack
 from src.data import load_inputs
 from src.scoring import model, whatif
 
@@ -86,8 +86,9 @@ def main() -> None:
         "## Weight sensitivity (each weight shifted by ±0.10)", "", sens.to_markdown(index=False), "",
         "## Top 10 risks", "", base[cols].head(10).to_markdown(index=False), "",
     ]
+    lines += report_attack.sections(inp, base, OUT)
     (OUT / "results_summary.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"Wrote {OUT / 'results_summary.md'} and 4 CSV files")
+    print(f"Wrote {OUT / 'results_summary.md'} and the CSV tables")
 
 
 if __name__ == "__main__":

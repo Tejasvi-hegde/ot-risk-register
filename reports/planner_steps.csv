@@ -1,0 +1,9 @@
+step,asset_id,asset_name,actions,hours,cost,exposure_after,points_after
+1,GW-01,Vendor support cellular router,jump_mfa,1.0,3.0,1.52,5265
+2,VPN-01,Remote access VPN gateway,patch,2.0,2.0,0.631,5129
+3,MAIL-01,Corporate email server,patch,0.0,2.0,0.287,5029
+4,ERP-01,ERP system,patch,0.0,2.0,0.212,4958
+5,EWS-01,Controls engineering workstation,jump_mfa,1.0,3.0,0.115,4958
+6,FW-01,IT/OT boundary firewall,patch,2.0,2.0,0.071,4770
+7,SW-01,Cell/area industrial switch,patch,2.0,2.0,0.05,4705
+8,NMS-01,OT network management system,ids,0.0,3.0,0.05,4453

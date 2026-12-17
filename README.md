@@ -1,12 +1,18 @@
-# Industrial Asset Risk Register (OT Risk Register)
+# Attack-Path-Aware Risk Assessment and Remediation Planning System for Industrial Assets
 
-Experiential Learning project for **CS374TFB Cyber Security for Industry 4.0**, problem statement 4:
-an automated risk-assessment system for PLCs, RTUs, HMIs, IEDs, servers, sensors and network devices,
-prioritised by likelihood and impact.
+Experiential Learning project for **CS374TFB Cyber Security for Industry 4.0** (extends problem statement 4).
 
-The app scores every asset–vulnerability pair in a simulated automotive plant (**AutoParts Ltd**, 39 assets
-across Purdue levels 0–5). It uses **real public data**: CISA ICS advisories (CSAF), the CISA KEV catalog,
-FIRST EPSS and NVD. It then shows why a CVSS-only ranking misleads, and how security controls reduce risk.
+**Problem statement.** Design an automated risk assessment and remediation planning system for industrial
+assets (PLCs, RTUs, HMIs, IEDs, servers, sensors and network devices). The system scores risks by likelihood
+and impact, traces attack paths from entry points to safety-critical assets, and recommends which actions to
+carry out within a limited maintenance window and budget to reduce the most risk.
+
+**Sustainable Development Goal:** SDG 9, Industry, Innovation and Infrastructure (targets 9.1 and 9.4).
+
+The app scores every asset-vulnerability pair in a simulated automotive plant (**AutoParts Ltd**, 39 assets
+across Purdue levels 0-5) using **real public data**: CISA ICS advisories (CSAF), the CISA KEV catalog,
+FIRST EPSS and NVD. It then shows how an attacker could move from the internet to the critical controllers,
+and what to fix first when shutdown time is limited.
 
 ## Quick start (Windows)
 
@@ -18,8 +24,6 @@ FIRST EPSS and NVD. It then shows why a CVSS-only ranking misleads, and how secu
 5. Double-click **`run_app.bat`**. The dashboard opens at http://localhost:8501.
 
 The repo already ships a database snapshot (`data/register.db`), so step 5 works even before step 4.
-That snapshot was built **without EPSS scores**, because the EPSS API wasn't reachable when it was made.
-Run step 4 once so EPSS feeds into the Threat factor.
 
 Manual commands (any OS):
 
@@ -28,7 +32,7 @@ python -m venv .venv && .venv\Scripts\activate      # macOS/Linux: source .venv/
 pip install -r requirements.txt
 python -m src.ingest_all            # refresh data + score   (--offline to use cached files only)
 python -m src.report_results        # write reports/results_summary.md for the report
-python -m pytest -q                 # 43 unit tests
+python -m pytest -q                 # 53 tests
 streamlit run app/Home.py           # dashboard
 ```
 
@@ -44,6 +48,8 @@ streamlit run app/Home.py           # dashboard
 | What-if | Toggle controls by plant, zone or asset; before/after; saved and cumulative scenarios |
 | Framework Mapping | Weakness categories mapped to NIST CSF 2.0, CIS v8.1, IEC 62443, ISO 27001:2022 |
 | Settings | Live weight and credit sliders, sensitivity test, data refresh |
+| Attack Paths | Network drawing, most likely routes to each critical asset, choke points |
+| Maintenance Planner | Work plan for your shutdown hours and budget, compared with CVSS order and risk-score order |
 
 ## Scoring model
 
@@ -61,16 +67,36 @@ Risk  = L × I     Critical 16–25 · High 10–15 · Medium 5–9 · Low 1–4
 
 All weights live in `src/config.py`.
 
+## Attack paths and planner
+
+* **Connection map** (`data/conduits.csv`): a directed link `A -> B` means an attacker in control of A can talk
+  to B. `closed_by` names the control that removes the link. Internet entry points come from the
+  `internet_exposed` column of `assets.csv`.
+* **Targets:** process equipment (Purdue 0-2) with safety or production impact 5.
+* **Hop probability:** `(wT*T + wX*X) / (wT+wX) - C` of an asset's worst risk, mapped from 1-5 to
+  0.05-0.85, never below 0.10. Exposure (E) is left out because the map itself models depth.
+* **Exposure:** expected number of targets compromised, from 4000 Monte Carlo samples with a fixed seed
+  (all routes count, not only the shortest).
+* **Planner:** an action is one control on one asset, with assumed hours and cost from
+  `data/action_costs.csv`. It is a greedy heuristic (it tries two ranking rules and keeps the better plan),
+  so the plan is good but not proven optimal.
+* **Comparison:** same hours and budget for CVSS order, risk-score order and the planner. Numbers and a test
+  under other probability assumptions are in `reports/results_summary.md`.
+
 ## Project layout
 
 ```
 data/assets.csv        simulated plant inventory (edit this to change the plant)
 data/findings.csv      planted configuration weaknesses
 data/control_map.csv   weakness → CSF / CIS / IEC 62443 / ISO 27001 + what-if toggle
+data/conduits.csv      who can talk to whom (simulated)
+data/action_costs.csv  assumed shutdown hours and cost of each action
 data/register.db       SQLite database (rebuilt by ingest_all)
 data/raw/              cached API responses (KEV, EPSS, NVD, parsed CSAF)
 src/ingest/            csaf.py, kev.py, epss.py, nvd.py, match.py
 src/scoring/           model.py (risk model), whatif.py (scenarios)
+src/paths.py           attack graph, Monte Carlo reachability, most likely routes
+src/planner.py         maintenance-window planner and strategy comparison
 src/ingest_all.py      one-command pipeline
 src/report_results.py  numbers and tables for the report
 app/                   Streamlit dashboard (Home.py + pages/)
@@ -90,6 +116,11 @@ reports/               auto-generated results_summary.md and CSVs
 ## Known limitations (put these in the report)
 
 * **The plant is simulated.** Asset names, levels and impacts are realistic but invented.
+* **The connection map, hop probabilities and action costs are assumptions.** Results depend on them,
+  above all on the map. Exposure percentages compare options; they are not real-world probabilities.
+* **The planner optimises the exposure measure it is compared on**, so read its lead together with the
+  register risk points column.
+* **Patching is assumed to succeed** for every CVE on an asset that has a vendor fix.
 * **Version numbers are not compared.** Advisory version ranges are free text, so every match is
   "product-level, version unverified". Real tools would compare the installed firmware.
 * **CSAF advisories cover 2023 onward** (set in `CSAF_MIN_YEAR`), and **KEV matching for IT products** uses entries added in 2023 or later.

@@ -74,3 +74,19 @@ RESPONSE_TARGET = {
     "Low": "Accept and monitor; review quarterly",
 }
 RESPONSE_DAYS = {"Critical": 7, "High": 30, "Medium": 90, "Low": 180}
+
+# ---------------------------------------------------------------- attack paths and maintenance planner
+CONDUITS_CSV = DATA / "conduits.csv"
+ACTION_COSTS_CSV = DATA / "action_costs.csv"
+
+# Chance that an attacker who can already talk to an asset takes control of it, by hop likelihood (1-5).
+# These are modelling assumptions, not measurements. src/report_results.py tests other values.
+HOP_PROB = {1: 0.05, 2: 0.15, 3: 0.35, 4: 0.60, 5: 0.85}
+BASE_HOP_PROB = 0.10          # floor: abuse of legitimate access when no listed weakness is left
+CRITICAL_IMPACT = 5           # targets: safety or production impact >= this ...
+TARGET_MAX_PURDUE = 2         # ... and the asset is process equipment (Purdue 0-2), not IT or a boundary device
+SIM_SAMPLES = 4000            # Monte Carlo samples (fixed seed, so results repeat exactly)
+SIM_SEED = 42
+MIN_GAIN = 0.005              # planner ignores exposure cuts smaller than this share of the baseline
+DEFAULT_WINDOW_HOURS = 8      # one maintenance shift
+DEFAULT_BUDGET = 20           # cost points
